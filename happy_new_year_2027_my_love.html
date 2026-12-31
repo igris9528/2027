@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 · For My Love</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Quicksand, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-blush: #FFF0F5;
+            --bg-cream: #FFF9FB;
+            --pink-soft: #FFD6E5;
+            --pink-mid: #FF8FB1;
+            --pink-deep: #D94D7A;
+            --rose-gold: #C88A7E;
+            --ink-plum: #4A2535;
+            --ink-muted: #8C5E72;
+            --studio-bg: #140A10;
+            --studio-panel: #1F1119;
+            --studio-border: #3A202F;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(145deg, #FFF5F8 0%, #FFE6F0 48%, #FFF9FB 100%);
+            color: var(--ink-plum);
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.8s ease, color 0.8s ease;
+        }
+
+        body.studio-mode {
+            background: var(--studio-bg);
+            color: #FCECF2;
+        }
+
+        .font-romantic {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .font-ascii {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Ambient Floating Hearts Background */
+        #ambientHearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            transition: opacity 0.6s ease;
+        }
+
+        body.studio-mode #ambientHearts {
+            opacity: 0.14;
+        }
+
+        .float-heart {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: driftUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes driftUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.55;
+            }
+            88% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-115vh) translateX(28px) rotate(22deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Step Transitions */
+        .step-panel {
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .step-inactive {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            transform: translateY(18px) scale(0.985);
+        }
+
+        .step-active {
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Cute Glass Cards */
+        .blush-card {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid #FFD6E5;
+            box-shadow: 0 20px 55px rgba(217, 77, 122, 0.12);
+        }
+
+        /* Option Buttons */
+        .love-option {
+            background: #FFFFFF;
+            border: 1.5px solid #F9D2E0;
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .love-option:hover {
+            border-color: var(--pink-mid);
+            background: #FFF6F9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 143, 177, 0.2);
+        }
+
+        .love-option.selected {
+            background: linear-gradient(135deg, #FF8FB1 0%, #E05A86 100%);
+            border-color: transparent;
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(224, 90, 134, 0.32);
+        }
+
+        .love-option.selected .opt-sub {
+            color: #FFEBF2;
+        }
+
+        /* Primary Cute Button */
+        .btn-pink {
+            background: linear-gradient(135deg, #FF7AA2 0%, #D94D7A 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(217, 77, 122, 0.28);
+            transition: all 0.25s ease;
+        }
+
+        .btn-pink:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(217, 77, 122, 0.38);
+        }
+
+        .btn-pink:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Step 2: 3D Folded Envelope & Greeting Card */
+        .envelope-stage {
+            perspective: 1400px;
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .envelope-shell {
+            position: relative;
+            width: 100%;
+            min-height: 330px;
+            border-radius: 24px;
+            background: linear-gradient(160deg, #FFE4EE 0%, #FFD0E1 100%);
+            border: 2px solid #F9B8CE;
+            box-shadow: 0 28px 65px rgba(217, 77, 122, 0.2);
+            cursor: pointer;
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .envelope-shell.is-open {
+            background: transparent;
+            border-color: transparent;
+            box-shadow: none;
+            cursor: default;
+            min-height: auto;
+        }
+
+        .envelope-cover {
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(160deg, #FFE8F0 0%, #FFD4E4 100%);
+            overflow: hidden;
+            transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 5;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 54%;
+            background: linear-gradient(180deg, #FFC6DB 0%, #FFB3CF 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .envelope-shell.is-open .envelope-cover {
+            opacity: 0;
+            transform: translateY(-28px) scale(0.95);
+            pointer-events: none;
+        }
+
+        .wax-heart-seal {
+            position: relative;
+            z-index: 6;
+            width: 78px;
+            height: 78px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #FF6B9A 0%, #C8285C 75%, #9B1742 100%);
+            box-shadow: 0 10px 25px rgba(155, 23, 66, 0.4), inset 0 2px 6px rgba(255, 210, 225, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #FFF5F8;
+            transition: transform 0.3s ease;
+            animation: softPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .envelope-shell:not(.is-open):hover .wax-heart-seal {
+            transform: scale(1.12);
+        }
+
+        .letter-sheet {
+            width: 100%;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF9FB 100%);
+            border: 2px solid #F9C6D8;
+            border-radius: 24px;
+            padding: 2.25rem 1.75rem;
+            box-shadow: 0 25px 60px rgba(217, 77, 122, 0.16);
+            opacity: 0;
+            transform: translateY(28px) scale(0.97);
+            transition: opacity 0.8s ease 0.2s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+            pointer-events: none;
+        }
+
+        .envelope-shell.is-open .letter-sheet {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Confetti Layer */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Step 3: Photorealistic ASCII Studio Viewport */
+        .ascii-viewport {
+            background: #140A10;
+            border: 1.5px solid #3A202F;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(255, 110, 160, 0.06);
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 360px;
+            max-height: 68vh;
+            position: relative;
+        }
+
+        .ascii-viewport.paper-mode {
+            background: #FFF7FA;
+            border-color: #F4C2D4;
+            box-shadow: 0 20px 50px rgba(217, 77, 122, 0.14);
+        }
+
+        #asciiOutput {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+            white-space: pre;
+            line-height: 0.9;
+            letter-spacing: 0px;
+            user-select: all;
+            margin: 0;
+            text-rendering: geometricPrecision;
+        }
+
+        /* Studio Custom Sliders */
+        input[type="range"].studio-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            border-radius: 999px;
+            background: #422536;
+            outline: none;
+        }
+
+        input[type="range"].studio-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFB3CF 0%, #FF5F95 100%);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 95, 149, 0.5);
+            transition: transform 0.2s ease;
+        }
+
+        input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .studio-pill {
+            background: #27151F;
+            border: 1px solid #4A293B;
+            color: #F7D8E5;
+            transition: all 0.2s ease;
+        }
+
+        .studio-pill:hover {
+            border-color: #FF8FB1;
+            color: #FFFFFF;
+        }
+
+        .studio-pill.active {
+            background: linear-gradient(135deg, #FF7AA2 0%, #D94D7A 100%);
+            border-color: transparent;
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(217, 77, 122, 0.4);
+        }
+
+        /* Gentle Teddy Bob */
+        @keyframes teddyBob {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-5px) rotate(1deg); }
+        }
+        .teddy-bob {
+            animation: teddyBob 3.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen relative">
+
+    <!-- Floating Ambient Hearts -->
+    <div id="ambientHearts" aria-hidden="true"></div>
+    <!-- Sparkles & Hearts Confetti Canvas for Step 2 -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Cute Sticky Header & Progress Indicator -->
+    <header class="w-full sticky top-0 z-30 backdrop-blur-md border-b transition-colors duration-700"
+            id="topHeader"
+            style="background: rgba(255,245,248,0.82); border-color: #F9D2E0;">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl teddy-bob inline-block" aria-hidden="true">🧸</span>
+                <span class="font-romantic italic font-semibold text-lg sm:text-xl tracking-tight">
+                    Happy New Year 2027
+                </span>
+            </div>
+
+            <nav class="flex items-center gap-2 sm:gap-5 text-xs font-semibold" aria-label="Steps">
+                <button data-nav="1" class="nav-btn px-3 py-1.5 rounded-full transition-all bg-[#FF8FB1] text-white shadow-sm">
+                    1. Questions
+                </button>
+                <button data-nav="2" class="nav-btn px-3 py-1.5 rounded-full transition-all opacity-60 hover:opacity-100">
+                    2. Love Note
+                </button>
+                <button data-nav="3" class="nav-btn px-3 py-1.5 rounded-full transition-all opacity-60 hover:opacity-100">
+                    3. Our Photo
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 relative z-10">
+
+        <!-- ==========================================================
+             STEP 1: SWEET NEW YEAR QUESTIONS
+        =========================================================== -->
+        <section id="step1" class="step-panel step-active max-w-2xl mx-auto">
+            <div class="blush-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+                <!-- Decorative Cute Pink Teddy SVG -->
+                <div class="flex flex-col items-center text-center mb-6">
+                    <svg class="w-24 h-24 teddy-bob mb-2" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cute pink teddy bear">
+                        <!-- Ears -->
+                        <circle cx="34" cy="34" r="15" fill="#F9A8C9"/>
+                        <circle cx="34" cy="34" r="8" fill="#FFD6E7"/>
+                        <circle cx="86" cy="34" r="15" fill="#F9A8C9"/>
+                        <circle cx="86" cy="34" r="8" fill="#FFD6E7"/>
+                        <!-- Head -->
+                        <ellipse cx="60" cy="56" rx="34" ry="30" fill="#FFB3D1"/>
+                        <!-- Blush Cheeks -->
+                        <ellipse cx="42" cy="61" rx="7" ry="4.5" fill="#FF7AA2" opacity="0.55"/>
+                        <ellipse cx="78" cy="61" rx="7" ry="4.5" fill="#FF7AA2" opacity="0.55"/>
+                        <!-- Snout -->
+                        <ellipse cx="60" cy="63" rx="12" ry="9" fill="#FFF0F6"/>
+                        <!-- Eyes -->
+                        <circle cx="48" cy="52" r="3.6" fill="#4A2535"/>
+                        <circle cx="49.2" cy="50.8" r="1.2" fill="#FFFFFF"/>
+                        <circle cx="72" cy="52" r="3.6" fill="#4A2535"/>
+                        <circle cx="73.2" cy="50.8" r="1.2" fill="#FFFFFF"/>
+                        <!-- Nose & Smile -->
+                        <ellipse cx="60" cy="60.5" rx="3.2" ry="2.2" fill="#D94D7A"/>
+                        <path d="M55.5 65.5C57.5 68 62.5 68 64.5 65.5" stroke="#4A2535" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Body -->
+                        <ellipse cx="60" cy="96" rx="28" ry="20" fill="#FFB3D1"/>
+                        <!-- Belly Heart -->
+                        <path d="M60 105C60 105 46 95.5 46 86.5C46 82.5 49.3 79.5 53 79.5C56 79.5 58.6 81.2 60 83.6C61.4 81.2 64 79.5 67 79.5C70.7 79.5 74 82.5 74 86.5C74 95.5 60 105 60 105Z" fill="#FF5D8F"/>
+                        <path d="M51 84C51.8 82.6 53.5 82 55 82.5" stroke="#FFD6E7" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Little Bow on Ear -->
+                        <ellipse cx="82" cy="24" rx="6" ry="4" transform="rotate(-20 82 24)" fill="#FF5D8F"/>
+                        <ellipse cx="92" cy="27" rx="6" ry="4" transform="rotate(20 92 27)" fill="#FF5D8F"/>
+                        <circle cx="87" cy="25.5" r="2.6" fill="#FFE6EF"/>
+                    </svg>
+
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFE4EE] text-[#C83769] text-[11px] font-bold uppercase tracking-[0.18em] mb-2">
+                        Step 1 of 3 · Just For You
+                    </span>
+                    <p id="qProgressText" class="text-xs font-semibold text-[#8C5E72]">Question 1 of 3</p>
+                    <div id="qProgressDots" class="flex items-center gap-2 mt-2"></div>
+                </div>
+
+                <h1 id="questionPrompt" class="font-romantic text-2xl sm:text-4xl font-semibold text-center text-[#4A2535] leading-snug mb-7">
+                    <!-- Populated via JS -->
+                </h1>
+
+                <div id="optionsContainer" class="flex flex-col gap-3">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Optional Sweet Personal Note on Question 3 -->
+                <div id="personalNoteWrap" class="mt-5 hidden">
+                    <label for="personalNoteInput" class="block text-xs font-bold uppercase tracking-[0.15em] text-[#B84A73] mb-2">
+                        Write a tiny wish for us in 2027 (optional) 💕
+                    </label>
+                    <textarea id="personalNoteInput" rows="2" placeholder="e.g., More midnight ice cream dates & cuddles..."
+                              class="w-full rounded-2xl border border-[#F9C6D8] bg-[#FFF8FB] px-4 py-3 text-sm text-[#4A2535] placeholder-[#C496A8] outline-none focus:border-[#FF7AA2] transition"></textarea>
+                </div>
+
+                <div class="mt-8 flex items-center justify-between gap-4">
+                    <button id="prevQBtn" class="px-4 py-2.5 text-sm font-semibold text-[#8C5E72] hover:text-[#D94D7A] transition opacity-0 pointer-events-none">
+                        ← Back
+                    </button>
+                    <button id="nextQBtn" class="btn-pink px-7 py-3 rounded-full text-sm font-bold tracking-wide" disabled>
+                        Next Question →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             STEP 2: 3D NEW YEAR GREETING CARD
+        =========================================================== -->
+        <section id="step2" class="step-panel step-inactive max-w-2xl mx-auto">
+            <div class="text-center mb-8">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFE4EE] text-[#C83769] text-[11px] font-bold uppercase tracking-[0.18em] mb-2">
+                    Step 2 of 3 · Special Delivery
+                </span>
+                <h2 class="font-romantic text-3xl sm:text-5xl font-semibold text-[#4A2535]">
+                    A New Year Love Letter
+                </h2>
+                <p id="cardHint" class="text-sm text-[#8C5E72] mt-2">
+                    Tap the pink heart wax seal to open your 2027 card 💌
+                </p>
+            </div>
+
+            <div class="envelope-stage">
+                <div id="envelopeShell" class="envelope-shell" role="button" tabindex="0" aria-label="Open New Year Love Letter">
+                    <!-- Closed Envelope Front -->
+                    <div class="envelope-cover">
+                        <div class="envelope-flap"></div>
+                        <div class="wax-heart-seal">
+                            <span class="text-2xl leading-none">❤</span>
+                            <span class="text-[9px] font-bold uppercase tracking-[0.2em] mt-0.5">Open</span>
+                        </div>
+                        <p class="relative z-10 mt-6 font-romantic italic text-xl text-[#A83862]">
+                            For <span id="envelopeRecipient">My Favorite Person</span>
+                        </p>
+                        <p class="relative z-10 text-xs text-[#8C5E72] mt-1 font-medium">
+                            Happy New Year 2027 · With all my cuddles
+                        </p>
+                    </div>
+
+                    <!-- Opened Romantic Letter -->
+                    <article class="letter-sheet text-left relative">
+                        <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#FAD3E1]">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">🧸</span>
+                                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D94D7A]">
+                                    Happy New Year 2027
+                                </span>
+                            </div>
+                            <span class="text-xs font-semibold text-[#A8758A]">Dec 31 → Jan 1</span>
+                        </div>
+
+                        <h3 class="font-romantic italic text-3xl text-[#C83769] mb-4">
+                            My Dearest <span id="letterRecipient">Love</span>,
+                        </h3>
+
+                        <div class="space-y-4 text-[15px] sm:text-base leading-relaxed text-[#4A2535] font-medium">
+                            <p>
+                                As 2026 turns into 2027, my heart is overflowing with gratitude for you. You turned every ordinary day into something soft, sparkly, and worth remembering forever.
+                            </p>
+
+                            <div class="rounded-2xl bg-[#FFF2F7] border border-[#F9C6D8] p-4 italic text-[#8C2E52] space-y-2">
+                                <p id="echoAnswersText"></p>
+                                <p id="echoWishText" class="text-sm font-semibold text-[#C83769] hidden"></p>
+                            </div>
+
+                            <p>
+                                Here’s to another year of tight teddy-bear hugs, forehead kisses, silly giggles, and choosing each other every single day. No matter how many New Years come and go, my favorite place will always be right beside you.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 pt-5 border-t border-[#FAD3E1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="font-romantic italic text-2xl text-[#C83769]">Forever yours,</p>
+                                <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#A8758A] mt-0.5">
+                                    Happy New Year, Baby 💕
+                                </p>
+                            </div>
+                            <button id="toPortraitBtn" class="btn-pink px-6 py-3 rounded-full text-sm font-bold tracking-wide self-start sm:self-auto">
+                                See Our Photo in ASCII ✨
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             STEP 3: PHOTOREALISTIC HIGH-DENSITY ASCII ART STUDIO
+        =========================================================== -->
+        <section id="step3" class="step-panel step-inactive w-full">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#3A1E2D] border border-[#61314A] text-[#FFB3CF] text-[10px] font-bold uppercase tracking-[0.2em] mb-2">
+                        Step 3 of 3 · True-Color Photorealistic ASCII
+                    </span>
+                    <h2 class="font-romantic text-3xl sm:text-4xl font-semibold text-[#FFF0F6]">
+                        Our Portrait in Light &amp; Characters
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#D6AEC0] mt-1">
+                        Upload any real photo of us to turn it into a razor-sharp, full-color photograph made of tiny ASCII characters.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <input type="file" id="photoUpload" accept="image/*" class="hidden">
+                    <button id="uploadBtn" class="btn-pink px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide flex items-center gap-2">
+                        <span>📸</span> Upload Our Photo
+                    </button>
+                    <button id="fitToggleBtn" class="studio-pill px-4 py-2.5 rounded-full text-xs font-semibold">
+                        Zoom: Fit Screen
+                    </button>
+                    <button id="resetSampleBtn" class="studio-pill px-4 py-2.5 rounded-full text-xs font-semibold hidden">
+                        Sample Portrait
+                    </button>
+                </div>
+            </div>
+
+            <!-- High-Contrast Photorealistic ASCII Viewport -->
+            <div id="asciiViewport" class="ascii-viewport p-3 sm:p-5">
+                <pre id="asciiOutput"></pre>
+            </div>
+
+            <!-- Studio Control Deck -->
+            <div class="mt-5 rounded-2xl p-4 sm:p-6 border border-[#3A202F] bg-[#1F1119]/95 space-y-5">
+                <!-- Color Mode & Export Row -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#341D2A]">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#C496A8] mr-1">Color Mode:</span>
+                        <button data-color="rgb" class="color-mode-btn studio-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                            Full Color Photo
+                        </button>
+                        <button data-color="rose" class="color-mode-btn studio-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                            Rose Pink Tint
+                        </button>
+                        <button data-color="mono" class="color-mode-btn studio-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                            Classic Mono
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="invertBtn" class="studio-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                            Invert: Off
+                        </button>
+                        <button id="copyBtn" class="studio-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                            Copy ASCII
+                        </button>
+                        <button id="downloadTxtBtn" class="studio-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                            Download .TXT
+                        </button>
+                        <button id="downloadPngBtn" class="btn-pink px-4 py-1.5 rounded-full text-xs font-bold">
+                            Download HD .PNG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sliders & Character Ramp Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div>
+                        <div class="flex justify-between text-[11px] font-semibold text-[#D6AEC0] mb-2">
+                            <label for="colsSlider">Resolution (Columns)</label>
+                            <span id="colsVal" class="text-[#FFB3CF] font-ascii">160</span>
+                        </div>
+                        <input id="colsSlider" type="range" min="80" max="240" step="4" value="160" class="studio-slider">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-[11px] font-semibold text-[#D6AEC0] mb-2">
+                            <label for="brightnessSlider">Brightness</label>
+                            <span id="brightnessVal" class="text-[#FFB3CF] font-ascii">1.05</span>
+                        </div>
+                        <input id="brightnessSlider" type="range" min="0.5" max="1.8" step="0.05" value="1.05" class="studio-slider">
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-[11px] font-semibold text-[#D6AEC0] mb-2">
+                            <label for="contrastSlider">Contrast</label>
+                            <span id="contrastVal" class="text-[#FFB3CF] font-ascii">1.15</span>
+                        </div>
+                        <input id="contrastSlider" type="range" min="0.6" max="2.0" step="0.05" value="1.15" class="studio-slider">
+                    </div>
+
+                    <div>
+                        <label for="rampSelect" class="block text-[11px] font-semibold text-[#D6AEC0] mb-2">
+                            Character Ramp
+                        </label>
+                        <select id="rampSelect" class="w-full rounded-xl bg-[#27151F] border border-[#4A293B] text-[#FCECF2] text-xs px-3 py-2 outline-none focus:border-[#FF8FB1]">
+                            <option value="dense">Ultra-Dense Realistic (70 chars)</option>
+                            <option value="blocks">Smooth Photographic Blocks (█▓▒░)</option>
+                            <option value="minimal">Clean Minimal (@#*+=-:. )</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="studioToast" class="text-xs font-semibold text-[#FFB3CF] min-h-[1rem] transition-opacity opacity-0">
+                    Ready!
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden Offscreen Canvas for Pixel Sampling -->
+    <canvas id="samplerCanvas" class="hidden"></canvas>
+
+    <script>
+        /* ==============================================================
+           EASY CUSTOMIZATION — Edit her name & questions right here!
+        ============================================================== */
+        const QUESTIONS_CONFIG = {
+            herName: "My Love", // Change to her nickname or real name!
+            questions: [
+                {
+                    id: "memory",
+                    prompt: "What was your absolute favorite 'us' moment from 2026?",
+                    options: [
+                        { label: "Our late-night talks & giggles", sub: "My favorite hours of the whole year" },
+                        { label: "All our cute little dates together", sub: "Making every moment magical" },
+                        { label: "Just holding hands & doing nothing", sub: "Warmest place in the world" },
+                        { label: "Every single second with you!", sub: "The only right answer 💕" }
+                    ]
+                },
+                {
+                    id: "hugs",
+                    prompt: "How many cuddles, kisses & teddy hugs do I owe you in 2027?",
+                    options: [
+                        { label: "1,000,000 (minimum)", sub: "Plus bonus cheek kisses" },
+                        { label: "Unlimited lifetime supply", sub: "Approved for all of eternity" },
+                        { label: "Every morning & every night", sub: "No skipping allowed" },
+                        { label: "Enough to break the universe", sub: "Infinite pink teddy hugs" }
+                    ]
+                },
+                {
+                    id: "nextYear",
+                    prompt: "What's our #1 cute mission for 2027?",
+                    options: [
+                        { label: "Go on a dreamy mini-vacation together", sub: "Just you, me & pretty sunsets" },
+                        { label: "Eat all the snacks & watch cozy movies", sub: "Soft, cozy, and wrapped in pink" },
+                        { label: "Take a million more cute photos", sub: "Memories to keep forever" },
+                        { label: "Fall in love all over again every day", sub: "Every single day of 2027" }
+                    ]
+                },
+                {
+                    id: "teddy",
+                    prompt: "If I were your pink teddy bear right now, what would you do?",
+                    options: [
+                        { label: "Squeeze me super tight", sub: "Squishy bear hug mode" },
+                        { label: "Give me a million forehead kisses", sub: "Instant happiness overload" },
+                        { label: "Never, ever let me go", sub: "Stuck together forever" },
+                        { label: "All of the above, obviously!", sub: "I wouldn't expect anything less 🧸" }
+                    ]
+                },
+                {
+                    id: "promise",
+                    prompt: "One promise you want to make to me for the New Year?",
+                    options: [
+                        { label: "Always keep smiling that pretty smile", sub: "My favorite sight in the world" },
+                        { label: "Never go to sleep mad at each other", sub: "Always talk it out & cuddle" },
+                        { label: "Keep holding my hand through everything", sub: "Side by side no matter what" },
+                        { label: "Stay my forever favorite person", sub: "Pinky promise for 2027 & beyond" }
+                    ]
+                }
+            ]
+        };
+
+        const CHAR_RAMPS = {
+            dense: "$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"^`'. ",
+            blocks: "█▓▒░ ",
+            minimal: "@#*+=-:. "
+        };
+
+        /* ==============================================================
+           STATE
+        ============================================================== */
+        let currentStep = 1;
+        let currentQIndex = 0;
+        const answers = {};
+        let uploadedImage = null;
+        let colorMode = "rgb"; // 'rgb' | 'rose' | 'mono'
+        let isInverted = false;
+        let fitToScreen = true;
+        let lastPlainAscii = "";
+
+        // Populate customized name
+        document.getElementById("envelopeRecipient").textContent = QUESTIONS_CONFIG.herName;
+        document.getElementById("letterRecipient").textContent = QUESTIONS_CONFIG.herName;
+
+        /* ==============================================================
+           AMBIENT FLOATING HEARTS
+        ============================================================== */
+        (function spawnAmbientHearts() {
+            const container = document.getElementById("ambientHearts");
+            const glyphs = ["💗", "💕", "💖", "🌸", "✨", "🩷"];
+            for (let i = 0; i < 20; i++) {
+                const span = document.createElement("span");
+                span.className = "float-heart";
+                span.textContent = glyphs[i % glyphs.length];
+                span.style.left = Math.random() * 100 + "vw";
+                span.style.fontSize = (14 + Math.random() * 16) + "px";
+                span.style.animationDuration = (11 + Math.random() * 14) + "s";
+                span.style.animationDelay = (-Math.random() * 20) + "s";
+                container.appendChild(span);
+            }
+        })();
+
+        /* ==============================================================
+           NAVIGATION
+        ============================================================== */
+        const topHeader = document.getElementById("topHeader");
+
+        function goToStep(stepNum) {
+            currentStep = stepNum;
+
+            [1, 2, 3].forEach(n => {
+                const panel = document.getElementById("step" + n);
+                panel.classList.toggle("step-active", n === stepNum);
+                panel.classList.toggle("step-inactive", n !== stepNum);
+            });
+
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                const n = Number(btn.dataset.nav);
+                if (n === stepNum) {
+                    btn.classList.add("bg-[#FF8FB1]", "text-white", "shadow-sm");
+                    btn.classList.remove("opacity-60");
+                } else {
+                    btn.classList.remove("bg-[#FF8FB1]", "text-white", "shadow-sm");
+                    btn.classList.add("opacity-60");
+                }
+            });
+
+            if (stepNum === 3) {
+                document.body.classList.add("studio-mode");
+                topHeader.style.background = "rgba(20,10,16,0.88)";
+                topHeader.style.borderColor = "#3A202F";
+                renderAsciiPortrait();
+            } else {
+                document.body.classList.remove("studio-mode");
+                topHeader.style.background = "rgba(255,245,248,0.82)";
+                topHeader.style.borderColor = "#F9D2E0";
+            }
+
+            if (stepNum === 2) {
+                updateEchoLetter();
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.querySelectorAll(".nav-btn").forEach(btn => {
+            btn.addEventListener("click", () => goToStep(Number(btn.dataset.nav)));
+        });
+
+        /* ==============================================================
+           STEP 1: QUESTIONS
+        ============================================================== */
+        const qProgressText = document.getElementById("qProgressText");
+        const qProgressDots = document.getElementById("qProgressDots");
+        const questionPrompt = document.getElementById("questionPrompt");
+        const optionsContainer = document.getElementById("optionsContainer");
+        const personalNoteWrap = document.getElementById("personalNoteWrap");
+        const personalNoteInput = document.getElementById("personalNoteInput");
+        const prevQBtn = document.getElementById("prevQBtn");
+        const nextQBtn = document.getElementById("nextQBtn");
+
+        function renderQuestion(idx) {
+            const total = QUESTIONS_CONFIG.questions.length;
+            const q = QUESTIONS_CONFIG.questions[idx];
+
+            qProgressText.textContent = `Question ${idx + 1} of ${total}`;
+            qProgressDots.innerHTML = QUESTIONS_CONFIG.questions.map((_, i) =>
+                `<span class="h-2 rounded-full transition-all duration-300 ${i === idx ? 'w-8 bg-[#FF5D8F]' : (i < idx ? 'w-3 bg-[#FF9EBB]' : 'w-2.5 bg-[#FAD3E1]')}"></span>`
+            ).join("");
+
+            questionPrompt.textContent = q.prompt;
+            optionsContainer.innerHTML = "";
+
+            q.options.forEach(opt => {
+                const isSelected = answers[q.id] === opt.label;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `love-option w-full text-left rounded-2xl p-4 sm:p-5 ${isSelected ? "selected" : ""}`;
+                btn.innerHTML = `
+                    <div class="text-sm sm:text-base font-bold leading-snug">${opt.label}</div>
+                    <div class="opt-sub text-xs text-[#8C5E72] mt-1 font-medium">${opt.sub}</div>
+                `;
+                btn.addEventListener("click", () => {
+                    answers[q.id] = opt.label;
+                    optionsContainer.querySelectorAll(".love-option").forEach(el => el.classList.remove("selected"));
+                    btn.classList.add("selected");
+                    nextQBtn.disabled = false;
+                });
+                optionsContainer.appendChild(btn);
+            });
+
+            personalNoteWrap.classList.toggle("hidden", idx !== total - 1);
+            prevQBtn.classList.toggle("opacity-0", idx === 0);
+            prevQBtn.classList.toggle("pointer-events-none", idx === 0);
+            nextQBtn.disabled = !answers[q.id];
+            nextQBtn.textContent = idx === total - 1 ? "Open Your 2027 Card 💌" : "Next Question →";
+        }
+
+        prevQBtn.addEventListener("click", () => {
+            if (currentQIndex > 0) {
+                currentQIndex--;
+                renderQuestion(currentQIndex);
+            }
+        });
+
+        nextQBtn.addEventListener("click", () => {
+            if (currentQIndex < QUESTIONS_CONFIG.questions.length - 1) {
+                currentQIndex++;
+                renderQuestion(currentQIndex);
+            } else {
+                goToStep(2);
+            }
+        });
+
+        renderQuestion(0);
+
+        /* ==============================================================
+           STEP 2: 3D CARD + CONFETTI & HEARTS BURST
+        ============================================================== */
+        const envelopeShell = document.getElementById("envelopeShell");
+        const cardHint = document.getElementById("cardHint");
+        const echoAnswersText = document.getElementById("echoAnswersText");
+        const echoWishText = document.getElementById("echoWishText");
+
+        function updateEchoLetter() {
+            const mem = answers.memory || "every single second with you!";
+            const hug = answers.hugs || "unlimited lifetime supply";
+            const next = answers.nextYear || "fall in love all over again every day";
+            const teddy = answers.teddy || "all of the above, obviously!";
+            const promise = answers.promise || "stay my forever favorite person";
+
+            echoAnswersText.textContent = `I’m keeping "${mem}" in my heart forever. In 2027, our #1 mission is to ${next.toLowerCase()}, and I owe you "${hug.toLowerCase()}" of cuddles, kisses & teddy hugs! Since you’d "${teddy.toLowerCase()}" if I were your pink teddy bear, I’ll hold you to your promise to ${promise.toLowerCase()}. 💕`;
+
+            const note = personalNoteInput.value.trim();
+            if (note) {
+                echoWishText.textContent = `Your 2027 wish: “${note}” — consider it a promise, baby. 🩷`;
+                echoWishText.classList.remove("hidden");
+            } else {
+                echoWishText.classList.add("hidden");
+            }
+        }
+
+        function launchLoveConfetti() {
+            const canvas = document.getElementById("confettiCanvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ["#FF5D8F", "#FF8FB1", "#FFD6E7", "#F7B267", "#FFFFFF", "#FF3B7F"];
+            const pieces = Array.from({ length: 85 }, () => ({
+                x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+                y: canvas.height * 0.42,
+                vx: (Math.random() - 0.5) * 11,
+                vy: -6 - Math.random() * 9,
+                size: 5 + Math.random() * 6,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.2,
+                life: 1
+            }));
+
+            function tick() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+                pieces.forEach(p => {
+                    if (p.life <= 0) return;
+                    alive = true;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.24;
+                    p.rot += p.vrot;
+                    p.life -= 0.011;
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.life);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+                if (alive) requestAnimationFrame(tick);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            tick();
+        }
+
+        function openLoveCard() {
+            if (!envelopeShell.classList.contains("is-open")) {
+                envelopeShell.classList.add("is-open");
+                cardHint.style.opacity = "0";
+                launchLoveConfetti();
+            }
+        }
+
+        envelopeShell.addEventListener("click", openLoveCard);
+        envelopeShell.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openLoveCard();
+            }
+        });
+
+        document.getElementById("toPortraitBtn").addEventListener("click", e => {
+            e.stopPropagation();
+            goToStep(3);
+        });
+
+        /* ==============================================================
+           STEP 3: PHOTOREALISTIC HIGH-DENSITY ASCII ART STUDIO
+        ============================================================== */
+        const samplerCanvas = document.getElementById("samplerCanvas");
+        const sctx = samplerCanvas.getContext("2d", { willReadFrequently: true });
+        const asciiViewport = document.getElementById("asciiViewport");
+        const asciiOutput = document.getElementById("asciiOutput");
+
+        const colsSlider = document.getElementById("colsSlider");
+        const colsVal = document.getElementById("colsVal");
+        const brightnessSlider = document.getElementById("brightnessSlider");
+        const brightnessVal = document.getElementById("brightnessVal");
+        const contrastSlider = document.getElementById("contrastSlider");
+        const contrastVal = document.getElementById("contrastVal");
+        const rampSelect = document.getElementById("rampSelect");
+        const invertBtn = document.getElementById("invertBtn");
+        const fitToggleBtn = document.getElementById("fitToggleBtn");
+        const uploadBtn = document.getElementById("uploadBtn");
+        const photoUpload = document.getElementById("photoUpload");
+        const resetSampleBtn = document.getElementById("resetSampleBtn");
+        const studioToast = document.getElementById("studioToast");
+
+        function toast(msg) {
+            studioToast.textContent = msg;
+            studioToast.classList.remove("opacity-0");
+            setTimeout(() => studioToast.classList.add("opacity-0"), 2500);
+        }
+
+        // Draw a rich, photographic bokeh couple portrait as the default sample
+        function drawSampleBokehPortrait(w, h) {
+            samplerCanvas.width = w;
+            samplerCanvas.height = h;
+
+            // Deep rose-plum photographic backdrop
+            const bg = sctx.createLinearGradient(0, 0, w, h);
+            bg.addColorStop(0, "#1E0A16");
+            bg.addColorStop(0.5, "#3E142B");
+            bg.addColorStop(1, "#180812");
+            sctx.fillStyle = bg;
+            sctx.fillRect(0, 0, w, h);
+
+            // Soft photographic bokeh lights
+            const bokeh = [
+                { x: 0.18, y: 0.22, r: 0.22, c: "rgba(255, 160, 200, 0.52)" },
+                { x: 0.82, y: 0.18, r: 0.20, c: "rgba(255, 200, 175, 0.45)" },
+                { x: 0.50, y: 0.36, r: 0.36, c: "rgba(255, 195, 220, 0.72)" },
+                { x: 0.12, y: 0.72, r: 0.18, c: "rgba(255, 120, 170, 0.38)" },
+                { x: 0.88, y: 0.68, r: 0.22, c: "rgba(255, 150, 190, 0.42)" },
+                { x: 0.36, y: 0.16, r: 0.08, c: "rgba(255, 240, 245, 0.68)" },
+                { x: 0.68, y: 0.28, r: 0.07, c: "rgba(255, 220, 200, 0.62)" }
+            ];
+            bokeh.forEach(b => {
+                const g = sctx.createRadialGradient(w * b.x, h * b.y, 0, w * b.x, h * b.y, w * b.r);
+                g.addColorStop(0, b.c);
+                g.addColorStop(1, "rgba(0,0,0,0)");
+                sctx.fillStyle = g;
+                sctx.beginPath();
+                sctx.arc(w * b.x, h * b.y, w * b.r, 0, Math.PI * 2);
+                sctx.fill();
+            });
+
+            // Warm golden rim-light halo behind couple
+            const cx = w * 0.5;
+            const cy = h * 0.46;
+            const rim = sctx.createRadialGradient(cx, cy, w * 0.04, cx, cy, w * 0.34);
+            rim.addColorStop(0, "#FFEBF3");
+            rim.addColorStop(0.5, "rgba(255, 155, 195, 0.68)");
+            rim.addColorStop(1, "rgba(0,0,0,0)");
+            sctx.fillStyle = rim;
+            sctx.beginPath();
+            sctx.arc(cx, cy, w * 0.34, 0, Math.PI * 2);
+            sctx.fill();
+
+            // Soft shaded couple portrait silhouette
+            const shade = sctx.createLinearGradient(cx, h * 0.22, cx, h);
+            shade.addColorStop(0, "#5C223D");
+            shade.addColorStop(0.5, "#331122");
+            shade.addColorStop(1, "#1A0812");
+            sctx.fillStyle = shade;
+
+            // Left head & shoulders
+            sctx.beginPath();
+            sctx.ellipse(cx - w * 0.095, h * 0.41, w * 0.085, h * 0.14, 0.12, 0, Math.PI * 2);
+            sctx.fill();
+            sctx.beginPath();
+            sctx.moveTo(cx - w * 0.28, h);
+            sctx.quadraticCurveTo(cx - w * 0.25, h * 0.55, cx - w * 0.095, h * 0.53);
+            sctx.quadraticCurveTo(cx + w * 0.04, h * 0.56, cx + w * 0.05, h);
+            sctx.closePath();
+            sctx.fill();
+
+            // Right head & shoulders leaning together
+            sctx.beginPath();
+            sctx.ellipse(cx + w * 0.085, h * 0.45, w * 0.078, h * 0.13, -0.15, 0, Math.PI * 2);
+            sctx.fill();
+            sctx.beginPath();
+            sctx.moveTo(cx - w * 0.03, h);
+            sctx.quadraticCurveTo(cx - w * 0.02, h * 0.59, cx + w * 0.085, h * 0.57);
+            sctx.quadraticCurveTo(cx + w * 0.24, h * 0.60, cx + w * 0.27, h);
+            sctx.closePath();
+            sctx.fill();
+
+            // Subtle glowing heart sparkle above them
+            sctx.fillStyle = "#FFF0F6";
+            const hx = cx;
+            const hy = h * 0.21;
+            const hs = w * 0.035;
+            sctx.beginPath();
+            sctx.moveTo(hx, hy + hs * 0.7);
+            sctx.bezierCurveTo(hx - hs * 1.4, hy - hs * 0.2, hx - hs * 0.9, hy - hs * 1.4, hx, hy - hs * 0.5);
+            sctx.bezierCurveTo(hx + hs * 0.9, hy - hs * 1.4, hx + hs * 1.4, hy - hs * 0.2, hx, hy + hs * 0.7);
+            sctx.fill();
+        }
+
+        function escapeHtml(ch) {
+            if (ch === "<") return "&lt;";
+            if (ch === ">") return "&gt;";
+            if (ch === "&") return "&amp;";
+            return ch;
+        }
+
+        function adjustPixel(r, g, b, brightness, contrast) {
+            // Apply brightness
+            r *= brightness;
+            g *= brightness;
+            b *= brightness;
+            // Apply contrast around 128
+            r = (r - 128) * contrast + 128;
+            g = (g - 128) * contrast + 128;
+            b = (b - 128) * contrast + 128;
+            return [
+                Math.max(0, Math.min(255, Math.round(r))),
+                Math.max(0, Math.min(255, Math.round(g))),
+                Math.max(0, Math.min(255, Math.round(b)))
+            ];
+        }
+
+        function renderAsciiPortrait() {
+            const cols = parseInt(colsSlider.value, 10);
+            const brightness = parseFloat(brightnessSlider.value);
+            const contrast = parseFloat(contrastSlider.value);
+            const ramp = CHAR_RAMPS[rampSelect.value] || CHAR_RAMPS.dense;
+            const rampLen = ramp.length;
+
+            colsVal.textContent = cols;
+            brightnessVal.textContent = brightness.toFixed(2);
+            contrastVal.textContent = contrast.toFixed(2);
+
+            // Calculate rows with JetBrains Mono aspect ratio correction (~0.52) so faces are never stretched
+            const imgAspect = uploadedImage
+                ? (uploadedImage.height / uploadedImage.width)
+                : 0.78;
+            const rows = Math.max(28, Math.round(cols * imgAspect * 0.52));
+
+            if (uploadedImage) {
+                samplerCanvas.width = cols;
+                samplerCanvas.height = rows;
+                sctx.fillStyle = "#140A10";
+                sctx.fillRect(0, 0, cols, rows);
+                sctx.drawImage(uploadedImage, 0, 0, cols, rows);
+            } else {
+                drawSampleBokehPortrait(cols, rows);
+            }
+
+            const pixels = sctx.getImageData(0, 0, cols, rows).data;
+            let plainText = "";
+            let htmlOutput = "";
+
+            for (let y = 0; y < rows; y++) {
+                let plainLine = "";
+                let htmlLine = "";
+                for (let x = 0; x < cols; x++) {
+                    const idx = (y * cols + x) * 4;
+                    const [r, g, b] = adjustPixel(
+                        pixels[idx], pixels[idx + 1], pixels[idx + 2],
+                        brightness, contrast
+                    );
+
+                    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                    const mappedLum = isInverted ? lum : (1 - lum);
+                    const charIdx = Math.min(rampLen - 1, Math.floor(mappedLum * (rampLen - 1)));
+                    const ch = ramp[charIdx];
+                    plainLine += ch;
+
+                    if (colorMode === "rgb") {
+                        htmlLine += `<span style="color:rgb(${r},${g},${b})">${escapeHtml(ch)}</span>`;
+                    }
+                }
+                plainText += plainLine + "\n";
+                if (colorMode === "rgb") {
+                    htmlOutput += htmlLine + "\n";
+                }
+            }
+
+            lastPlainAscii = plainText;
+
+            if (colorMode === "rgb") {
+                asciiOutput.innerHTML = htmlOutput;
+                asciiOutput.style.color = "";
+            } else if (colorMode === "rose") {
+                asciiOutput.textContent = plainText;
+                asciiOutput.style.color = isInverted ? "#A82454" : "#FFB8D2";
+            } else {
+                asciiOutput.textContent = plainText;
+                asciiOutput.style.color = isInverted ? "#22101A" : "#FCECF2";
+            }
+
+            asciiViewport.classList.toggle("paper-mode", isInverted);
+
+            // Auto-fit font size smoothly
+            if (fitToScreen) {
+                const availW = Math.max(260, asciiViewport.clientWidth - 36);
+                const fontSize = Math.max(3.2, Math.min(10.5, availW / (cols * 0.62)));
+                asciiOutput.style.fontSize = fontSize.toFixed(2) + "px";
+                asciiOutput.style.lineHeight = "0.92";
+            } else {
+                asciiOutput.style.fontSize = "8.5px";
+                asciiOutput.style.lineHeight = "0.92";
+            }
+        }
+
+        // Control Listeners
+        [colsSlider, brightnessSlider, contrastSlider, rampSelect].forEach(el => {
+            el.addEventListener("input", renderAsciiPortrait);
+        });
+
+        document.querySelectorAll(".color-mode-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                colorMode = btn.dataset.color;
+                document.querySelectorAll(".color-mode-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderAsciiPortrait();
+            });
+        });
+
+        invertBtn.addEventListener("click", () => {
+            isInverted = !isInverted;
+            invertBtn.textContent = `Invert: ${isInverted ? "On" : "Off"}`;
+            invertBtn.classList.toggle("active", isInverted);
+            renderAsciiPortrait();
+        });
+
+        fitToggleBtn.addEventListener("click", () => {
+            fitToScreen = !fitToScreen;
+            fitToggleBtn.textContent = `Zoom: ${fitToScreen ? "Fit Screen" : "100% Detail"}`;
+            renderAsciiPortrait();
+        });
+
+        uploadBtn.addEventListener("click", () => photoUpload.click());
+        photoUpload.addEventListener("change", e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    uploadedImage = img;
+                    resetSampleBtn.classList.remove("hidden");
+                    renderAsciiPortrait();
+                    toast("Photo transformed into photorealistic ASCII! 💕");
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        resetSampleBtn.addEventListener("click", () => {
+            uploadedImage = null;
+            photoUpload.value = "";
+            resetSampleBtn.classList.add("hidden");
+            renderAsciiPortrait();
+            toast("Switched back to sample bokeh portrait.");
+        });
+
+        window.addEventListener("resize", () => {
+            if (currentStep === 3 && fitToScreen) renderAsciiPortrait();
+        });
+
+        // Copy ASCII (iframe-safe)
+        document.getElementById("copyBtn").addEventListener("click", () => {
+            const ta = document.createElement("textarea");
+            ta.value = lastPlainAscii;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                toast("ASCII portrait copied to clipboard!");
+            } catch {
+                toast("Could not copy automatically.");
+            }
+            document.body.removeChild(ta);
+        });
+
+        // Download .TXT
+        document.getElementById("downloadTxtBtn").addEventListener("click", () => {
+            const blob = new Blob([lastPlainAscii], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "our-2027-ascii-portrait.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+            toast("Downloaded our-2027-ascii-portrait.txt");
+        });
+
+        // Download High-Res .PNG (preserves Full True-Color RGB!)
+        document.getElementById("downloadPngBtn").addEventListener("click", () => {
+            const cols = parseInt(colsSlider.value, 10);
+            const brightness = parseFloat(brightnessSlider.value);
+            const contrast = parseFloat(contrastSlider.value);
+            const ramp = CHAR_RAMPS[rampSelect.value] || CHAR_RAMPS.dense;
+            const rampLen = ramp.length;
+            const imgAspect = uploadedImage ? (uploadedImage.height / uploadedImage.width) : 0.78;
+            const rows = Math.max(28, Math.round(cols * imgAspect * 0.52));
+
+            if (uploadedImage) {
+                samplerCanvas.width = cols;
+                samplerCanvas.height = rows;
+                sctx.fillStyle = "#140A10";
+                sctx.fillRect(0, 0, cols, rows);
+                sctx.drawImage(uploadedImage, 0, 0, cols, rows);
+            } else {
+                drawSampleBokehPortrait(cols, rows);
+            }
+            const pixels = sctx.getImageData(0, 0, cols, rows).data;
+
+            const fontSize = 10;
+            const charW = 6.2;
+            const lineH = 9.4;
+            const pad = 32;
+
+            const out = document.createElement("canvas");
+            out.width = Math.ceil(cols * charW + pad * 2);
+            out.height = Math.ceil(rows * lineH + pad * 2);
+            const octx = out.getContext("2d");
+
+            octx.fillStyle = isInverted ? "#FFF7FA" : "#140A10";
+            octx.fillRect(0, 0, out.width, out.height);
+
+            octx.font = `500 ${fontSize}px "JetBrains Mono", monospace`;
+            octx.textBaseline = "top";
+
+            for (let y = 0; y < rows; y++) {
+                for (let x = 0; x < cols; x++) {
+                    const idx = (y * cols + x) * 4;
+                    const [r, g, b] = adjustPixel(
+                        pixels[idx], pixels[idx + 1], pixels[idx + 2],
+                        brightness, contrast
+                    );
+                    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                    const mappedLum = isInverted ? lum : (1 - lum);
+                    const ch = ramp[Math.min(rampLen - 1, Math.floor(mappedLum * (rampLen - 1)))];
+
+                    if (colorMode === "rgb") {
+                        octx.fillStyle = `rgb(${r},${g},${b})`;
+                    } else if (colorMode === "rose") {
+                        octx.fillStyle = isInverted ? "#A82454" : "#FFB8D2";
+                    } else {
+                        octx.fillStyle = isInverted ? "#22101A" : "#FCECF2";
+                    }
+
+                    octx.fillText(ch, pad + x * charW, pad + y * lineH);
+                }
+            }
+
+            const a = document.createElement("a");
+            a.download = "our-2027-photorealistic-ascii.png";
+            a.href = out.toDataURL("image/png");
+            a.click();
+            toast("Saved High-Res PNG portrait!");
+        });
+    </script>
+</body>
+</html>
